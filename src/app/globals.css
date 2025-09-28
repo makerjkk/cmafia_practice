@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
+/* 80년대 갤러그 스타일 색상 팔레트 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --retro-black: #000000;
+  --retro-blue: #0000FF;
+  --retro-cyan: #00FFFF;
+  --retro-green: #00FF00;
+  --retro-yellow: #FFFF00;
+  --retro-red: #FF0000;
+  --retro-magenta: #FF00FF;
+  --retro-white: #FFFFFF;
+  --retro-gray: #808080;
+  --retro-dark-blue: #000080;
+  
+  --background: var(--retro-black);
+  --foreground: var(--retro-cyan);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-mono); /* 모노스페이스 폰트 사용 */
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* 레트로 픽셀 폰트 스타일 */
+@font-face {
+  font-family: 'RetroPixel';
+  src: local('Courier New'), local('Monaco'), local('Consolas');
+  font-weight: normal;
+  font-style: normal;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--retro-black);
+  color: var(--retro-cyan);
+  font-family: 'RetroPixel', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.2;
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* 게임용 모바일 최적화 */
+.game-container {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* 레트로 갤러그 스타일 클래스들 */
+.retro-container {
+  background: linear-gradient(180deg, #000011 0%, #000033 50%, #000011 100%);
+  border: 2px solid var(--retro-cyan);
+  box-shadow: 
+    0 0 10px var(--retro-cyan),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.retro-title {
+  font-family: 'RetroPixel', 'Courier New', monospace;
+  color: var(--retro-yellow);
+  text-shadow: 
+    0 0 5px var(--retro-yellow),
+    0 0 10px var(--retro-yellow),
+    0 0 15px var(--retro-yellow);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.retro-subtitle {
+  color: var(--retro-cyan);
+  text-shadow: 0 0 5px var(--retro-cyan);
+  font-family: 'RetroPixel', 'Courier New', monospace;
+}
+
+.retro-button {
+  background: linear-gradient(45deg, var(--retro-dark-blue), var(--retro-blue));
+  border: 2px solid var(--retro-cyan);
+  color: var(--retro-white);
+  font-family: 'RetroPixel', 'Courier New', monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 
+    0 0 5px var(--retro-cyan),
+    inset 0 0 5px rgba(0, 255, 255, 0.2);
+  transition: all 0.1s ease;
+}
+
+.retro-button:active {
+  background: linear-gradient(45deg, var(--retro-blue), var(--retro-cyan));
+  box-shadow: 
+    0 0 10px var(--retro-cyan),
+    inset 0 0 10px rgba(0, 255, 255, 0.4);
+  transform: scale(0.98);
+}
+
+.retro-canvas {
+  border: 3px solid var(--retro-cyan);
+  background: radial-gradient(circle at center, #001122 0%, #000000 100%);
+  box-shadow: 
+    0 0 20px var(--retro-cyan),
+    inset 0 0 20px rgba(0, 255, 255, 0.1);
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.retro-ui-panel {
+  background: linear-gradient(90deg, #000033 0%, #000066 50%, #000033 100%);
+  border: 1px solid var(--retro-cyan);
+  box-shadow: 
+    0 0 5px var(--retro-cyan),
+    inset 0 0 5px rgba(0, 255, 255, 0.1);
+}
+
+.retro-text {
+  font-family: 'RetroPixel', 'Courier New', monospace;
+  color: var(--retro-cyan);
+  text-shadow: 0 0 3px var(--retro-cyan);
+}
+
+.retro-score {
+  color: var(--retro-yellow);
+  text-shadow: 0 0 5px var(--retro-yellow);
+  font-weight: bold;
+}
+
+.retro-warning {
+  color: var(--retro-red);
+  text-shadow: 0 0 5px var(--retro-red);
+  animation: retro-blink 0.5s infinite alternate;
+}
+
+@keyframes retro-blink {
+  0% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.retro-scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.retro-scanlines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(0, 255, 255, 0.03) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 모바일에서 스크롤 방지 */
+@media (max-width: 768px) {
+  body {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+  }
+  
+  /* 터치 버튼 최적화 */
+  .touch-button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
 }

@@ -1,103 +1,142 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useEffect, useRef } from 'react';
+import GameManager from './game/GameManager';
+
+export default function AkainuGamePage() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const gameManagerRef = useRef<GameManager | null>(null);
+
+  useEffect(() => {
+    if (canvasRef.current && !gameManagerRef.current) {
+      // 게임 매니저 초기화
+      gameManagerRef.current = new GameManager(canvasRef.current);
+      gameManagerRef.current.initialize();
+    }
+
+    // 컴포넌트 언마운트 시 게임 정리
+    return () => {
+      if (gameManagerRef.current) {
+        gameManagerRef.current.cleanup();
+      }
+    };
+  }, []);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen retro-container flex flex-col items-center justify-center p-4 game-container retro-scanlines">
+      {/* 레트로 게임 제목 */}
+      <div className="text-center mb-8">
+        <div className="mb-4">
+          <div className="retro-title text-2xl md:text-4xl mb-2">
+            ╔══════════════════════════════════════╗
+          </div>
+          <div className="retro-title text-3xl md:text-5xl font-bold mb-2">
+            ║    🚀 GALAGA STYLE GAME 🚀    ║
+          </div>
+          <div className="retro-title text-2xl md:text-4xl mb-4">
+            ╚══════════════════════════════════════╝
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+        <h1 className="retro-title text-2xl md:text-3xl font-bold mb-3">
+          AKAINU DODGER
+        </h1>
+        <p className="retro-subtitle text-sm md:text-lg">
+          {'>>> PILOT LUFFY - DESTROY AKAINU <<<'}
+        </p>
+        <div className="retro-text text-xs md:text-sm mt-2">
+          [ SURVIVE 3 LEVELS - BECOME PIRATE KING ]
+        </div>
+      </div>
+
+      {/* 레트로 게임 캔버스 */}
+      <div className="relative mb-6">
+        {/* 스크린 베젤 */}
+        <div className="retro-ui-panel p-3 rounded-lg">
+          <canvas
+            ref={canvasRef}
+            className="retro-canvas rounded"
+            width={800}
+            height={600}
+            style={{
+              maxWidth: '90vw',
+              maxHeight: '55vh',
+              width: 'auto',
+              height: 'auto',
+              imageRendering: 'pixelated'
+            }}
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        </div>
+        
+        {/* 레트로 모바일 컨트롤 */}
+        <div className="md:hidden absolute -bottom-24 left-0 right-0 flex justify-between px-2">
+          <div className="flex gap-2">
+            <button
+              id="mobile-left"
+              className="retro-button py-3 px-4 text-lg font-bold touch-button"
+            >
+              ◄
+            </button>
+            <button
+              id="mobile-right"
+              className="retro-button py-3 px-4 text-lg font-bold touch-button"
+            >
+              ►
+            </button>
+          </div>
+          <button
+            id="mobile-shoot"
+            className="retro-button py-3 px-6 text-sm font-bold touch-button"
+            style={{
+              background: 'linear-gradient(45deg, #800000, #FF0000)',
+              borderColor: '#FF0000',
+              boxShadow: '0 0 5px #FF0000, inset 0 0 5px rgba(255, 0, 0, 0.2)'
+            }}
+          >
+            ● FIRE ●
+          </button>
+        </div>
+      </div>
+
+      {/* 레트로 조작 안내 */}
+      <div className="mt-4 text-center">
+        <div className="retro-ui-panel p-4 rounded-lg max-w-md mx-auto">
+          <div className="retro-text text-xs mb-2">
+            ┌─────────── CONTROLS ───────────┐
+          </div>
+          <div className="hidden md:block">
+            <div className="retro-text text-xs space-y-1">
+              <div>│ ◄► ARROW KEYS : MOVE SHIP  │</div>
+              <div>│ [SPACE] : FIRE LASER       │</div>
+            </div>
+          </div>
+          <div className="md:hidden">
+            <div className="retro-text text-xs space-y-1">
+              <div>│ ◄► BUTTONS : MOVE SHIP     │</div>
+              <div>│ FIRE BUTTON : SHOOT        │</div>
+            </div>
+          </div>
+          <div className="retro-text text-xs mt-2">
+            └────────────────────────────────┘
+          </div>
+          
+          {/* 레트로 스코어 보드 */}
+          <div className="mt-4 retro-text text-xs">
+            <div className="flex justify-between">
+              <span>HIGH SCORE</span>
+              <span className="retro-score">999999</span>
+            </div>
+            <div className="flex justify-between mt-1">
+              <span>CREDITS</span>
+              <span className="retro-score">∞</span>
+            </div>
+          </div>
+          
+          {/* 깜빡이는 시작 메시지 */}
+          <div className="retro-warning text-xs mt-4 animate-pulse">
+            {'>>> PRESS SPACE TO START <<<'}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
